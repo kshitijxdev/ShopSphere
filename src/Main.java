@@ -3,28 +3,43 @@ import service.ProductService;
 import java.util.Scanner;
 
 public class Main {
-    public static void addProduct(Scanner sc, ProductService productService){
-        System.out.println("enter the product ID: ");
-        int id = sc.nextInt();
-        sc.nextLine();
-        System.out.println("enter the product name: ");
-        String name = sc.nextLine();
-        System.out.println("enter the product price: ");
-        double price = sc.nextDouble();
-        sc.nextLine();
-        System.out.println("enter the product Quantity: ");
-        int Q = sc.nextInt();
-        sc.nextLine();
-        System.out.println("enter the product description: ");
-        String desc = sc.nextLine();
-        System.out.println("enter the product category: ");
-        String cat = sc.nextLine();
-        System.out.println("enter the product rating: ");
-        double rate = sc.nextDouble();
-        sc.nextLine();
-        Product product = new Product(id,name,price,Q,desc, cat, rate);
-        productService.addProduct(product);
-        System.out.println("Product Added Successfully");
+    public static void addProduct(Scanner sc, ProductService productService) {
+        while (true) {
+            System.out.println("enter the product ID: ");
+            int id = sc.nextInt();
+            sc.nextLine();
+            System.out.println("enter the product name: ");
+            String name = sc.nextLine();
+            System.out.println("enter the product price: ");
+            double price = sc.nextDouble();
+            sc.nextLine();
+            System.out.println("enter the product Quantity: ");
+            int Q = sc.nextInt();
+            sc.nextLine();
+            System.out.println("enter the product description: ");
+            String desc = sc.nextLine();
+            System.out.println("enter the product category: ");
+            String cat = sc.nextLine();
+            System.out.println("enter the product rating: ");
+            double rate = sc.nextDouble();
+            sc.nextLine();
+                Product product = new Product(id, name, price, Q, desc, cat, rate);
+                boolean result = productService.addProduct(product);
+                if(result) {
+                    System.out.println("Product Added Successfully.");
+                }
+                else {
+                System.out.println("""
+            Product ID already exists.
+            Press 1 to try again.
+            Press 2 to Return to the main menu.
+            """);
+                int y = sc.nextInt();
+                    if(y==2){
+                        return;
+                    }
+            }
+        }
     }
     public static void loadSampleProducts(ProductService productService) {
 
@@ -105,7 +120,7 @@ public class Main {
     public static void updateProduct(Scanner sc, ProductService productService) {
         while(true) {
             System.out.println("Enter the ID of the product");
-            Product p = productService.searchProducts(sc.nextInt());
+            Product p = productService.searchProduct(sc.nextInt());
             sc.nextLine();
             if (p == null) {
                 System.out.println("""
@@ -179,6 +194,41 @@ public class Main {
             }
         }
     }
+    public static void deleteProduct(Scanner sc, ProductService productService) {
+        while (true) {
+            System.out.println("Enter the Product ID which you want to delete: ");
+            int x = sc.nextInt();
+            sc.nextLine();
+            Product p = productService.searchProduct(x);
+            if (p == null) {
+                System.out.println("Product ID not found");
+            } else {
+                System.out.println(p);
+                System.out.println("""
+Are you sure you want to delete this product?
+
+1. No
+2. Yes
+""");
+                int choice = sc.nextInt();
+                sc.nextLine();
+                if(choice==2) {
+                    productService.removeProduct(p);
+                    System.out.println("Product deleted successfully.");
+                }
+            }
+            System.out.println("""
+                    Press:
+                    1. Continue Deleting More.
+                    2. Return To Main Menu.
+                    """);
+            int y = sc.nextInt();
+            sc.nextLine();
+            if(y==2){
+                return;
+            }
+        }
+    }
     public static void main(String[] args) {
         System.out.println("""
 ====================================
@@ -195,7 +245,8 @@ public class Main {
             System.out.println("3. Search ID");
             System.out.println("4. Load sample products");
             System.out.println("5. Update Records");
-            System.out.println("6. Stop Application");
+            System.out.println("6. Delete Product");
+            System.out.println("7. Stop Application");
             int choice = sc.nextInt();
             sc.nextLine();
             switch (choice){
@@ -203,13 +254,13 @@ public class Main {
                     addProduct(sc, productService);
                     break;
                 case 2:
-                    productService.showProduct();
+                    productService.showProducts();
                     break;
                 case 3:
                     System.out.println("Please enter the product id to search");
                     int id = sc.nextInt();
                     sc.nextLine();
-                    Product p = productService.searchProducts(id);
+                    Product p = productService.searchProduct(id);
                     if(p==null){
                         System.out.println("Product ID doesnt exists");
                     }
@@ -224,6 +275,9 @@ public class Main {
                     updateProduct(sc,productService);
                     break;
                 case 6:
+                    deleteProduct(sc,productService);
+                    break;
+                case 7:
                     System.out.println("Application Stopped");
                     return;
                 default:

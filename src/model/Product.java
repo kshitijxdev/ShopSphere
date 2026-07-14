@@ -77,15 +77,13 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Product{" +
-                "id=" + id +
+        return "id=" + id +
                 ", name='" + name + '\'' +
                 ", price=" + price +
                 ", quantity=" + quantity +
                 ", description='" + description + '\'' +
                 ", category='" + category + '\'' +
-                ", rating=" + rating +
-                '}';
+                ", rating=" + rating;
 
 
     }
