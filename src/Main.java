@@ -1,43 +1,52 @@
 import model.Product;
 import service.ProductService;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
     public static void addProduct(Scanner sc, ProductService productService) {
         while (true) {
-            System.out.println("enter the product ID: ");
-            int id = sc.nextInt();
-            sc.nextLine();
-            System.out.println("enter the product name: ");
-            String name = sc.nextLine();
-            System.out.println("enter the product price: ");
-            double price = sc.nextDouble();
-            sc.nextLine();
-            System.out.println("enter the product Quantity: ");
-            int Q = sc.nextInt();
-            sc.nextLine();
-            System.out.println("enter the product description: ");
-            String desc = sc.nextLine();
-            System.out.println("enter the product category: ");
-            String cat = sc.nextLine();
-            System.out.println("enter the product rating: ");
-            double rate = sc.nextDouble();
-            sc.nextLine();
+            try {
+                System.out.println("enter the product ID: ");
+                int id = sc.nextInt();
+                sc.nextLine();
+                System.out.println("enter the product name: ");
+                String name = sc.nextLine();
+                System.out.println("enter the product price: ");
+                double price = sc.nextDouble();
+                sc.nextLine();
+                System.out.println("enter the product Quantity: ");
+                int Q = sc.nextInt();
+                sc.nextLine();
+                System.out.println("enter the product description: ");
+                String desc = sc.nextLine();
+                System.out.println("enter the product category: ");
+                String cat = sc.nextLine();
+                System.out.println("enter the product rating: ");
+                double rate = sc.nextDouble();
+                sc.nextLine();
+
                 Product product = new Product(id, name, price, Q, desc, cat, rate);
-                boolean result = productService.addProduct(product);
-                if(result) {
-                    System.out.println("Product Added Successfully.");
-                }
-                else {
+                productService.addProduct(product);
+                System.out.println("Product Added Successfully.");
+            }
+            catch(InputMismatchException e){
+                System.out.println("Invalid Input Type. Try Again");
+                sc.nextLine();
+                continue;
+            }
+
+            catch(RuntimeException e){
+                System.out.println(e.getMessage());
+            }
                 System.out.println("""
-            Product ID already exists.
             Press 1 to try again.
             Press 2 to Return to the main menu.
             """);
-                int y = sc.nextInt();
-                    if(y==2){
-                        return;
-                    }
+            int y = sc.nextInt();
+            sc.nextLine();
+            if(y==2){
+                return;
             }
         }
     }

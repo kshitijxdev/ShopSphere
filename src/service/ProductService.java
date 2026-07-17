@@ -1,18 +1,37 @@
 package service;
+import exception.*;
 import model.Product;
+
 import java.util.ArrayList;
 
 public class ProductService {
     private ArrayList<Product> products = new ArrayList<>();
-    public boolean addProduct(Product product){
-        Product p = searchProduct(product.getId());
-        if (p == null) {
+    public void addProduct(Product product) {
+            if (product.getPrice() <= 0) {
+                throw new InvalidPriceException();
+            }
+
+            if(product.getQuantity()<0){
+                throw new InvalidQuantityException();
+            }
+
+            if(product.getRating()<0 || product.getRating()>5){
+                throw new InvalidRatingException();
+            }
+            if(product.getDescription().trim().isEmpty()){
+                throw new InvalidDescriptionException();
+            }
+        if(product.getName().trim().isEmpty()){
+            throw new InvalidProductNameException();
+        }
+        if(product.getCategory().trim().isEmpty()){
+            throw new InvalidCategoryException();
+        }
+
+            if (searchProduct(product.getId())!=null) {
+                throw new DuplicateProductException();
+            }
             products.add(product);
-            return true;
-        }
-        else{
-            return false;
-        }
     }
     public void showProducts(){
         for(Product p : products){
