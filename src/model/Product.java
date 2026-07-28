@@ -9,6 +9,14 @@ public class Product {
     private String category;
     private double rating;
 
+    public Product(String name, double price, int quantity, String description, String category, double rating){
+        this.name=name;
+        this.price=price;
+        this.quantity=quantity;
+        this.description=description;
+        this.category=category;
+        this.rating=rating;
+    }
     public Product(int id, String name, double price, int quantity, String description, String category, double rating){
         this.id=id;
         this.name=name;
@@ -75,14 +83,24 @@ public class Product {
 
     @Override
     public String toString() {
-        return "id=" + id +
-                ", name='" + name + '\'' +
-                ", price=" + price +
-                ", quantity=" + quantity +
-                ", description='" + description + '\'' +
-                ", category='" + category + '\'' +
-                ", rating=" + rating;
-
-
+        return """
+            ------------------------------
+            Product ID : %d
+            Name       : %s
+            Price      : %.2f
+            Quantity   : %d
+            Description: %s
+            Category   : %s
+            Rating     : %.1f
+            ------------------------------
+            """.formatted(
+                id,
+                name,
+                price,
+                quantity,
+                description,
+                category,
+                rating
+        );
     }
 }

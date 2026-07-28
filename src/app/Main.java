@@ -1,15 +1,15 @@
+package app;
+
 import model.Product;
 import service.ProductService;
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
     public static void addProduct(Scanner sc, ProductService productService) {
         while (true) {
             try {
-                System.out.println("enter the product ID: ");
-                int id = sc.nextInt();
-                sc.nextLine();
                 System.out.println("enter the product name: ");
                 String name = sc.nextLine();
                 System.out.println("enter the product price: ");
@@ -26,7 +26,7 @@ public class Main {
                 double rate = sc.nextDouble();
                 sc.nextLine();
 
-                Product product = new Product(id, name, price, Q, desc, cat, rate);
+                Product product = new Product(name, price, Q, desc, cat, rate);
                 productService.addProduct(product);
                 System.out.println("""
             Product Added Successfully.
@@ -42,7 +42,6 @@ public class Main {
             catch(InputMismatchException e){
                 System.out.println("Invalid Input Type. Try Again");
                 sc.nextLine();
-                continue;
             }
 
             catch(RuntimeException e){
@@ -52,11 +51,7 @@ public class Main {
                 Press 2 to Return to the main menu.
                 """);
                 int x = sc.nextInt();
-                if(x==1) {
-                    continue;
-                }
-
-                else {
+                if(x==2) {
                     return;
                 }
             }
@@ -98,36 +93,41 @@ public class Main {
                 switch (choice) {
                     case 1:
                         System.out.println("Enter the new Price");
-                        productService.updatePrice(sc.nextDouble(), p);
+                        p.setPrice(sc.nextDouble());
+                        productService.updateProduct(p);
                         sc.nextLine();
                         System.out.println("Price updated successfully");
                         break;
                     case 2:
                         System.out.println("Enter the new Name");
-                        productService.updateName(sc.nextLine(), p);
+                        p.setName(sc.nextLine());
+                        productService.updateProduct(p);
                         System.out.println("Name updated successfully");
                         break;
                     case 3:
                         System.out.println("Enter the new Quantity");
-                        productService.updateQuantity(sc.nextInt(), p);
+                        p.setQuantity(sc.nextInt());
+                        productService.updateProduct(p);
                         sc.nextLine();
                         System.out.println("Quantity updated successfully");
                         break;
                     case 4:
                         System.out.println("Enter the new Category");
-                        productService.updateCategory(sc.nextLine(), p);
+                        p.setCategory(sc.nextLine());
+                        productService.updateProduct(p);
                         System.out.println("Category updated successfully");
                         break;
                     case 5:
                         System.out.println("Enter the Rating");
-                        productService.updateRating(sc.nextDouble(), p);
+                        p.setRating(sc.nextDouble());
+                        productService.updateProduct(p);
                         sc.nextLine();
                         System.out.println("Rating updated successfully");
                         break;
                     case 6:
                         System.out.println("Enter the Description");
-                        String desc = sc.nextLine();
-                        productService.updateDescription(desc,p);
+                        p.setDescription(sc.nextLine());
+                        productService.updateProduct(p);
                         System.out.println("Description Updated successfully");
                         break;
                     default:
@@ -176,8 +176,14 @@ public class Main {
                     int choice = sc.nextInt();
                     sc.nextLine();
                     if (choice == 2) {
-                        productService.removeProduct(p);
+                        productService.removeProduct(p.getId());
                         System.out.println("Product deleted successfully.");
+                    }
+                    else if(choice==1){
+                        System.out.println("Deletion cancelled");
+                    }
+                    else{
+                        System.out.println("Invalis choice.");
                     }
                 }
                 System.out.println("""
@@ -207,7 +213,6 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
         ProductService productService = new ProductService();
-        productService.loadProducts();
         while(true) {
             try {
                 System.out.println("1. Add Product");
@@ -223,7 +228,15 @@ public class Main {
                         addProduct(sc, productService);
                         break;
                     case 2:
-                        productService.showProducts();
+                        List<Product> l = productService.getAllProducts();
+                        if(l.isEmpty()){
+                            System.out.println("No products available");
+                        }
+                        else{
+                        for(Product p : l ) {
+                            System.out.println(p);
+                        }
+                        }
                         break;
                     case 3:
                         System.out.println("Please enter the product id to search");
@@ -243,7 +256,6 @@ public class Main {
                         deleteProduct(sc, productService);
                         break;
                     case 6:
-                        productService.saveProducts();
                         sc.close();
                         System.out.println("Application Stopped");
                         return;

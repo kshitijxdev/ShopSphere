@@ -32,3 +32,7 @@ bin/
 # IntelliJ IDEA project files
 .idea/
 *.iml
+
+# Maven
+target/
+*.class

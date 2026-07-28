@@ -1,13 +1,16 @@
 package interfaces;
 import model.Product;
+import java.util.List;
 
 public interface ProductOperations {
 
-    void addProduct(Product product);
+    void addProduct(Product p);
+
+    List<Product> getAllProducts();
 
     Product searchProduct(int id);
 
-    void removeProduct(Product p);
+    void updateProduct(Product p);
 
-    void showProducts();
+    void removeProduct(int id);
 }
